@@ -83,7 +83,7 @@ ontologies:bmiToAdipose
 ```
 Now we've defined two more connection recipes which are both `ontologies:outputOf` our process. Remember that the output of the process represents what will be created based on the input. So we have said that where there exists a Homo Sapiens with a Healthcare encounter that has a BMI measurement, create the relationship `hasPart (obo:BFO_0000051)` between the Homo Sapiens and an Adipose Tissue node, and then connect the BMI measurement node to the new Adipose node via the `isQualityMeasurementOf (obo:IAO_0000221)` relationship.  
 
-By setting the multiplicity of `ontologies:homoSapiensToAdipose` to <http://transformunify.org/ontologies/1-1>`, we are enforcing that there will be only one Adipose Tissue quality per Homo Sapiens, no matter how many BMI measurements there are. By setting the multiplicity of `ontologies:bmiToAdipose` to `<http://transformunify.org/ontologies/many-1>`, we're saying that there can be many BMI measurements which provide measurements of the single Adipose Tissue quality.
+By setting the multiplicity of `ontologies:homoSapiensToAdipose` to `<http://transformunify.org/ontologies/1-1>`, we are enforcing that there will be only one Adipose Tissue quality per Homo Sapiens, no matter how many BMI measurements there are. By setting the multiplicity of `ontologies:bmiToAdipose` to `<http://transformunify.org/ontologies/many-1>`, we're saying that there can be many BMI measurements which provide measurements of the single Adipose Tissue quality.
 
 Once you've defined your inputs and outputs, you can see what your process query looks like by running the following command in the SBT console:
 `run printQuery http://transformunify.org/ontologies/myProcess1`
