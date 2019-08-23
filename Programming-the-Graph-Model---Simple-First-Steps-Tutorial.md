@@ -23,6 +23,7 @@ We can start by defining a new process. Add the following lines to your blank fi
 @prefix pmbb: <http://www.itmat.upenn.edu/biobank/> .
 @prefix efo: <http://www.ebi.ac.uk/efo/> .
 @prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 
 ontologies:myProcess1 rdfs:subClassOf ontologies:TURBO_0010178 ;
     ontologies:inputNamedGraph pmbb:expanded ;
