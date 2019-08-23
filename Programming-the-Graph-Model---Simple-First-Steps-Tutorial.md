@@ -1,4 +1,4 @@
-This page will walk you through a brief introduction to the TURBO Graph Model, where you can start to create your own processes which will run against a Drivetrain repository.
+This page will walk you through a brief introduction to the TURBO Graph Model, where you can start to create your own processes which will run against a Drivetrain repository. This tutorial assumes that the user has some basic understanding of how to work with RDF data and terminologies.
 
 The first step is to clone the repo from the Github repository at `PennTURBO/Drivetrain`. You will need to install `SBT` to run the application. This is the Simple Build Tool for Scala and installation is platform dependent. Consult the [SBT documentation](https://www.scala-sbt.org/) for information.
 
@@ -19,6 +19,8 @@ The Turbo Graph Model works hand in hand with the Turbo Ontology, which can be v
 
 We can start by defining a new process. Add the following lines to your blank file:
 ```
+@prefix ontologies: <http://transformunify.org/ontologies/> .
+@prefix pmbb: <http://www.itmat.upenn.edu/biobank/> .
 ontologies:myProcess1 rdfs:subClassOf ontologies:TURBO_0010178 ;
     ontologies:inputNamedGraph pmbb:expanded ;
     ontologies:outputNamedGraph pmbb:expanded ;
