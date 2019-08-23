@@ -21,6 +21,9 @@ We can start by defining a new process. Add the following lines to your blank fi
 ```
 @prefix ontologies: <http://transformunify.org/ontologies/> .
 @prefix pmbb: <http://www.itmat.upenn.edu/biobank/> .
+@prefix efo: <http://www.ebi.ac.uk/efo/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+
 ontologies:myProcess1 rdfs:subClassOf ontologies:TURBO_0010178 ;
     ontologies:inputNamedGraph pmbb:expanded ;
     ontologies:outputNamedGraph pmbb:expanded ;
@@ -46,7 +49,7 @@ ontologies:homoSapiensToHealthcareEncounter
 ontologies:healthcareEncounterToBMI
   a ontologies:ObjectConnectionToInstanceRecipe ;
   ontologies:multiplicity <http://transformunify.org/ontologies/1-1> ;
-  ontologies:object ns3:EFO_0004340 ;
+  ontologies:object efo:EFO_0004340 ;
   ontologies:requiredInputTo ontologies:myProcess1 ;
   ontologies:predicate obo:OBI_0000299 ;
   ontologies:subject obo:OGMS_0000097 ;
@@ -77,7 +80,7 @@ ontologies:homoSapiensToAdipose
 ontologies:bmiToAdipose
   a ontologies:ObjectConnectionToInstanceRecipe ;
   ontologies:multiplicity <http://transformunify.org/ontologies/many-1> ;
-  ontologies:subject ns3:EFO_0004340 ;
+  ontologies:subject efo:EFO_0004340 ;
   ontologies:outputOf ontologies:myProcess1 ;
   ontologies:predicate obo:IAO_0000221 ;
   ontologies:object obo:UBERON_0001013 ;
