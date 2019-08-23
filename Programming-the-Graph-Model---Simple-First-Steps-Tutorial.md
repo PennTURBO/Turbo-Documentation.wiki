@@ -5,17 +5,17 @@ The first step is to clone the repo from the Github repository at `PennTURBO/Dri
 After you have a clone on your local machine, navigate to the directory `drivetrain/ontologies/`. You should see a file there called `turbo_dataModel_file.ttl`. This file contains the instructions for the default data model. This graph model represented in TURTLE/RDF gives instructions for dynamically creating SPARQL statements which perform graph manipulations, each of which is considered a Drivetrain process. We are illustrating the capabilities of this approach with our specific patient-centric use case in mind. The default file includes the following processes:
 
 ```
-Homo Sapiens Expansion
-Biobank Encounter Expansion
-Healthcare Encounter Expansion
-Biobank Encounter Entity Linking
-Healthcare Encounter Entity Linking
-Loss of Function Expansion
+turbo:TURBO_0010176 (Homo Sapiens Expansion)
+turbo:TURBO_0010177 (Biobank Encounter Expansion)
+turbo:TURBO_0010178 (Healthcare Encounter Expansion)
+turbo:TURBO_0010182 (Biobank Encounter Entity Linking)
+turbo:TURBO_0010183 (Healthcare Encounter Entity Linking)
+turbo:TURBO_0010180 (Loss of Function Expansion)
 ```
 
 For the purposes of this tutorial we will start with a fresh data model file and create a new mini process. This will allow you to become comfortable making changes and updates to the data model file. Copy `turbo_dataModel_file.ttl` to a new location such as `turbo_dataModel_file.ttl_backup` and then clear out the original file so it is blank.
 
-The Turbo Graph Model works hand in hand with the Turbo Ontology, which can be viewed [here](https://raw.githubusercontent.com/PennTURBO/Turbo-Ontology/master/ontologies/turbo_merged.owl). While programming the Graph Model you may reference classes or predicates which originate in the Turbo Ontology.
+The Turbo Graph Model works hand in hand with the Turbo Ontology, which can be viewed [here](https://raw.githubusercontent.com/PennTURBO/Turbo-Ontology/master/ontologies/turbo_merged.owl). While programming the Graph Model you may reference classes or predicates which originate in the Turbo Ontology. The Graph Model in general does not define terms so you may have to cross-reference the Turbo Ontology to understand a concept.
 
 We can start by defining a new process. Add the following lines to your blank file:
 ```
