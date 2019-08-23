@@ -2,7 +2,7 @@ This page will walk you through a brief introduction to the TURBO Graph Model, w
 
 The first step is to clone the repo from the Github repository at `PennTURBO/Drivetrain`. You will need to install `SBT` to run the application. This is the Simple Build Tool for Scala and installation is platform dependent. Consult the [SBT documentation](https://www.scala-sbt.org/) for information.
 
-After you have a clone on your local machine, navigate to the directory `drivetrain/ontologies/`. You should see a file there called `turbo_dataModel_file.ttl`. This file contains the instructions for the default data model, which includes the following processes:
+After you have a clone on your local machine, navigate to the directory `drivetrain/ontologies/`. You should see a file there called `turbo_dataModel_file.ttl`. This file contains the instructions for the default data model. This graph model represented in TURTLE/RDF gives instructions for dynamically creating SPARQL statements which perform graph manipulations, each of which is considered a Drivetrain process. The default file includes the following processes:
 
 ```
 Homo Sapiens Expansion
