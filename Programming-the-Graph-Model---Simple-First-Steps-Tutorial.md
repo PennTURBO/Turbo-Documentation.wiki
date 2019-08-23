@@ -33,7 +33,7 @@ ontologies:myProcess1 rdfs:subClassOf ontologies:TURBO_0010178 ;
 ```
 Here we are defining a new process `myProcess1` by declaring it a subclass of the Turbo Ontology's `Process (ontologies:TURBO_0010178)` class. The line ```ontologies:inputNamedGraph pmbb:expanded ;``` tells the program to look in the graph `pmbb:expanded` for input triples and the next line specifies that the same graph will be used to create the output. Every process in the Graph Model should have inputs and outputs, and will create a SPARQL statement that has `INSERT` and `WHERE` blocks based on these inputs and outputs. The inputs represent the triples which will be included in the `Where` block of the statement and the outputs will be included in the `Insert` block.
 
-Now we can add some inputs to `myProcess1`. But first we have to define the task that we want our process to carry out. Let's assume that we already have some data about Homo Sapiens and their Healthcare encounters in the graph, which has been modeled according to the TURBO group standards. The Healthcare encounters may optionally have some data about height, weight, and BMI measurements. Now let's pretend that we'd like to assert that there are `Adipose tissue (obo:UBERON_0001013)` parts of Homo Sapiens that have at least one Healthcare encounter which includes a BMI measurement. There should be only one adipose tissue quality per Homo Sapiens, regardless of how many BMI measurements there are. And the adipose tissue node should be connected to every relevant BMI measurement.
+Now we can add some inputs to `myProcess1`. But first we have to define the task that we want our process to carry out. Let's assume that we already have some data about Homo Sapiens and their Healthcare encounters in the graph, which has been modeled according to the TURBO group standards. The Healthcare encounters may optionally have some data about height, weight, and BMI measurements. Now let's pretend that we'd like to assert that there are `Adipose tissue (obo:UBERON_0001013)` parts of those Homo Sapiens who participate in at least one Healthcare encounter which includes a BMI measurement. There should be only one adipose tissue quality per Homo Sapiens, regardless of how many BMI measurements there are. And the adipose tissue node should be connected to every relevant BMI measurement.
 
 ***In reality, such a task would likely be accomplished by modifying an existing process, not making a new one. The purpose of making a new process in this case is just to demonstrate how to start from scratch.***
 
@@ -41,24 +41,24 @@ Add the following lines to the file to define the process input:
 ```
 ontologies:homoSapiensToHealthcareEncounter
   a ontologies:ObjectConnectionToInstanceRecipe ;
+  ontologies:requiredInputTo ontologies:myProcess1 ;
   ontologies:multiplicity <http://transformunify.org/ontologies/1-many> ;
   ontologies:object obo:OGMS_0000097 ;
-  ontologies:requiredInputTo ontologies:myProcess1 ;
   ontologies:predicate obo:RO_0000056 ;
   ontologies:subject obo:NCBITaxon_9606 ;
 .
 
 ontologies:healthcareEncounterToBMI
   a ontologies:ObjectConnectionToInstanceRecipe ;
+  ontologies:requiredInputTo ontologies:myProcess1 ;
   ontologies:multiplicity <http://transformunify.org/ontologies/1-1> ;
   ontologies:object efo:EFO_0004340 ;
-  ontologies:requiredInputTo ontologies:myProcess1 ;
   ontologies:predicate obo:OBI_0000299 ;
   ontologies:subject obo:OGMS_0000097 ;
 .
 ```
 
-We'll briefly discuss what has happened here. We have declared two instances of `ontologies:ObjectConnectionToInstanceRecipe`. This class is a subclass of `ontologies:TurboGraphConnectionRecipe`. In this case the two connections we have created as inputs have object URIs that represent instance level data in the graph. If making a connection with a static class as the object, use `ontologies:ObjectConnectionToClassRecipe`. If making a connection with a literal value as the object, use `ontologies:DatatypeConnectionRecipe`. 
+We'll briefly discuss what has happened here. We have declared two instances of `ontologies:ObjectConnectionToInstanceRecipe`. This class is a subclass of `ontologies:TurboGraphConnectionRecipe`. In this case the two connection recipes we have created as inputs to `ontologies:myProcess1` have object URIs that represent instance level data in the graph. If making a connection recipe with a static class as the object, use `ontologies:ObjectConnectionToClassRecipe`. If making a connection recipe with a literal value as the object, use `ontologies:DatatypeConnectionRecipe`. 
 
 The `ontologies:subject`, `ontologies:predicate`, and `ontologies:object` fields represent classes which make up a specific triple pattern which we are looking for in the input graph, and should all be classes in the Turbo Ontology. `ontologies:subject` and `ontologies:object` represent instances of their declared type in the data. `ontologies:predicate` represents the relationship between the subject and object, and is not an instance.
 
