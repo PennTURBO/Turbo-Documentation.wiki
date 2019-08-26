@@ -13,7 +13,7 @@ turbo:TURBO_0010183 (Healthcare Encounter Entity Linking)
 turbo:TURBO_0010180 (Loss of Function Expansion)
 ```
 
-For the purposes of this tutorial we will start with a fresh data model file and create a new mini process. This will allow you to become comfortable making changes and updates to the data model file. Copy `turbo_dataModel_file.ttl` to a new location such as `turbo_dataModel_file.ttl_backup` and then clear out the original file so it is blank.
+For the purposes of this tutorial we will start with a fresh data model file and create a new mini process. This will allow you to become comfortable making changes and updates to the data model file. Create a blank file named `my_demo_dataModel.ttl` in the `ontologies` directory and update the `graphModelFile` field in your `turbo_properties.properties` file with this new name.
 
 The Turbo Graph Model works hand in hand with the Turbo Ontology, which can be viewed [here](https://raw.githubusercontent.com/PennTURBO/Turbo-Ontology/master/ontologies/turbo_merged.owl). While programming the Graph Model you may reference classes or predicates which originate in the Turbo Ontology. The Graph Model in general does not define terms so you may have to cross-reference the Turbo Ontology to understand a concept.
 
