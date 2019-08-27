@@ -15,7 +15,7 @@ turbo:TURBO_0010180 (Loss of Function Expansion)
 
 For the purposes of this tutorial we will start with a fresh data model file and create a new mini process. This will allow you to become comfortable making changes and updates to the data model file. Create a blank file named `my_demo_dataModel.ttl` in the `ontologies` directory and update the `graphModelFile` field in your `turbo_properties.properties` file with this new name.
 
-The Turbo Graph Model works hand in hand with the Turbo Ontology, which can be viewed [here](https://raw.githubusercontent.com/PennTURBO/Turbo-Ontology/master/ontologies/turbo_merged.owl). While programming the Graph Model you may reference classes or predicates which originate in the Turbo Ontology. The Graph Model in general does not define terms so you may have to cross-reference the Turbo Ontology to understand a concept.
+The Turbo Graph Model works hand in hand with the Turbo Ontology, which can be viewed [here](https://raw.githubusercontent.com/PennTURBO/Turbo-Ontology/master/ontologies/turbo_merged.owl). The TURBO Ontology is an application ontology based on OBO Foundry ontologies such as the Ontology for Biomedical Investigations but creates classes and properties to address project needs such as semantic expansion of data models. While programming the Graph Model you may reference classes or predicates which originate in the Turbo Ontology. The Graph Model in general does not define terms so you may have to cross-reference the Turbo Ontology to understand a concept.
 
 We can start by defining a new process. Add the following lines to your blank file:
 ```
